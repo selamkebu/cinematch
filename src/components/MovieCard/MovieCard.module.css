@@ -1,120 +1,136 @@
+
+/* Main card wrapper */
 .cardWrapper {
   position: relative;
-  /* display: inline-block;
-  height: 198px; */
+  display: block;
+  width: 100%;
+  min-width: 0;
   cursor: pointer;
-  transition: transform 0.3s ease;
   overflow: visible;
   z-index: 1;
-  /* added style to make it responsive */
-   display: block;
-  width: 100%;
-
-
+  /* transition: transform 0.3s ease; */
 }
 
 .cardWrapper:hover {
-  z-index: 100;
+  z-index: 10000;
 }
 
+/* Main movie thumbnail */
 .poster {
-  /* width: 227px;
-  height: 128px; */
-  border-radius: 6px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  display: block;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  border-radius: 8px;
   position: relative;
   z-index: 2;
-  display: block;
+  transition: transform 0.3s ease;
+}
 
-  
-
-  /* added style to make it responsive */
-  aspect-ratio: 227 / 128;
-   width: 100%;
+/* Hover popup */
+.hoverCard {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  width: clamp(280px, 28vw, 380px);
   height: auto;
+  overflow: visible;
+  transform: translateX(-50%) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10001;
+  background: #141414;
+  border-radius: 10px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
 }
 
 .hoverCard {
-  position: absolute;
-  top: -28px;
-  left: 50%;
-  transform: translateX(-50%) scale(0.95);
-  width: 320px;
-  /* make it responsive */
-  width: clamp(240px, 24vw, 320px);
-  min-height: 305px;
-  height: auto;
-  background: #111;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.8);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease,
-    transform 0.3s ease;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  pointer-events: none;
-  z-index: 999999;
+  padding-bottom: 12px;
 }
 
-.cardWrapper:hover .hoverCard,
-.hoverCard:hover {
+.genres {
+  color: #bbb;
+  font-size: 13px;
+  margin: 8px 14px 16px;
+  line-height: 1.8;
+  overflow: visible;
+}
+
+.cardWrapper:hover .hoverCard {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) scale(1);
   pointer-events: auto;
 }
 
+
+/* Hover image */
 .hoverImage {
   width: 100%;
-  height: 130px;
-  /* make it responsive */
-   height: clamp(100px, 10vw, 130px);
+  height: 175px;
   object-fit: cover;
-  border-radius: 8px 8px 0 0;
   display: block;
+  border-radius: 10px 10px 0 0;
 }
 
-.circleButton {
-  cursor: pointer;
-  transition: transform 0.2s ease;
-  /* make it responsive */
-   width: clamp(30px, 3vw, 40px);
-  height: clamp(30px, 3vw, 40px);
-}
-
-.circleButton:hover {
-  transform: scale(1.05);
-}
-
+/* Recently added badge */
 .badge {
-  background: red;
+  background: #e50914;
   color: white;
-  font-size: 12px;
-  padding: 2px 8px;
+  font-size: 13px;
+  padding: 4px 10px;
   border-radius: 4px;
   display: inline-block;
-  margin: 10px 0 0 12px;
+  margin: 12px 0 0 14px;
   font-weight: 500;
 }
 
+/* Buttons row */
 .buttonsRow {
   display: flex;
-  gap: 8px;
-  margin: 12px;
+  gap: 12px;
+  margin: 14px;
   align-items: center;
 }
 
+.circleButton {
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.circleButton:hover {
+  transform: scale(1.1);
+}
+
+.circleButtonSmall {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.circleButtonSmall:hover {
+  transform: scale(1.1);
+}
+
+/* Movie metadata */
 .metaRow {
   color: white;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
-  margin: 8px 12px;
+  margin: 10px 14px;
   font-size: 14px;
   font-weight: 500;
 }
@@ -126,50 +142,71 @@
 .metaRow .tag:first-child,
 .metaRow .tag:last-child {
   border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 1px 4px;
-  font-size: 11px;
-  border-radius: 2px;
+  padding: 2px 6px;
+  font-size: 12px;
+  border-radius: 3px;
 }
 
-.circleButtonSmall {
-  border-radius: 50%;
-  color: white;
-  cursor: pointer;
-  margin-left: auto;
-  transition: transform 0.2s ease;
-  /* make it responsive */
-   width: clamp(30px, 3vw, 40px);
-  height: clamp(30px, 3vw, 40px);
-}
-
-.circleButtonSmall:hover {
-  transform: scale(1.05);
-}
+/* Genres */
+/* .genres {
+  color: #bbb;
+  font-size: 13px;
+  margin: 8px 14px 16px;
+  line-height: 1.6;
+} */
 
 .dot {
   color: #bbb;
-  margin: 0 4px;
+  margin: 0 5px;
 }
 
-.genres {
-  color: #bbb;
-  font-size: 12px;
-  margin: 6px 12px 12px 12px;
-  line-height: 1.4;
+/* Movie reason */
+.reason {
+  color: #46d369;
+  font-size: 13px;
+  margin: 8px 14px;
 }
 
-/* newly added style to make it responsive */
-/* Small screens: narrower hover card */
-@media screen and (max-width: 768px) {
-  .hoverCard {
-    width: 220px;
-    min-height: 0;
-  }
+/* Like button */
+.likeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
 }
- 
-/* Touch devices have no hover, so hide the popup and keep the poster tappable */
+
+.likeButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Touch screen like button */
+.touchLike {
+  display: none;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Mobile and touch devices */
 @media (hover: none) {
   .hoverCard {
     display: none;
+  }
+
+  .touchLike {
+    display: flex;
   }
 }

@@ -1,68 +1,100 @@
 import styles from "./MovieCard.module.css";
-import { FaCirclePlay } from "react-icons/fa6";
+
+import { FaCirclePlay, FaThumbsUp, FaRegThumbsUp } from "react-icons/fa6";
+
 import { BsPlusCircle } from "react-icons/bs";
-import { GoCheckCircleFill } from "react-icons/go";
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 
-const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
+import { useApp, likeKey, mediaTypeOf } from "../../context/AppContext";
+import { GENRES } from "../../Utility/geners.js";
 
+const IMAGE_BASE = "https://image.tmdb.org/t/p/w780";
 
 function MovieCard({ movie }) {
-  let genres = ["Adventure", "Action", "Thriller"];
+  const genres = (movie.genre_ids || [])
+    .map((id) => GENRES[id])
+    .filter(Boolean)
+    .slice(0, 3);
+
+  const { likes, toggleLike } = useApp();
+
+  const liked = likes.has(likeKey(movie));
+  const Thumb = liked ? FaThumbsUp : FaRegThumbsUp;
+
+  // Use landscape backdrop, falling back to poster.
+  const imagePath = movie?.backdrop_path || movie?.poster_path;
+
+  const imageUrl = imagePath
+    ? `${IMAGE_BASE}${imagePath}`
+    : "/images/movie-placeholder.png";
+
+  const likeButton = (className) => (
+    <button
+      type="button"
+      className={className}
+      onClick={() => toggleLike(movie)}
+      aria-pressed={liked}
+      aria-label={liked ? "Unlike" : "Like"}
+      title={liked ? "Unlike" : "Like"}
+    >
+      <Thumb size={18} />
+    </button>
+  );
+
   return (
     <div className={styles.cardWrapper}>
-      {/* poster image */}
+      {/* Main thumbnail */}
       <img
         className={styles.poster}
-        src={`${IMAGE_BASE}${movie?.poster_path}`}
-        // src={`${IMAGE_BASE}${movie?.backdrop_path}`}
-        alt="poster image"
+        src={imageUrl}
+        alt={movie?.title || movie?.name || "Movie"}
+        loading="lazy"
       />
 
-      {/* hover card */}
+      {/* Like button for touch devices */}
+      {likeButton(`${styles.likeButton} ${styles.touchLike}`)}
+
+      {/* Hover popup */}
       <div className={styles.hoverCard}>
-        {/* img */}
         <img
           className={styles.hoverImage}
-          src={`${IMAGE_BASE}${movie?.poster_path}`}
-          alt="hover image"
+          src={imageUrl}
+          alt={movie?.title || movie?.name || "Movie preview"}
+          loading="lazy"
         />
-        {/* badge */}
+
         <div className={styles.badge}>Recently added</div>
-        {/* button row */}
+
         <div className={styles.buttonsRow}>
-          <FaCirclePlay
-            className={styles.circleButton}
-            color="white"
-            size={40}
-          />
-          <BsPlusCircle
-            className={styles.circleButton}
-            color="white"
-            size={40}
-          />
-          <GoCheckCircleFill
-            className={styles.circleButton}
-            color="white"
-            size={40}
-          />
+          <FaCirclePlay className={styles.circleButton} color="white" />
+
+          <BsPlusCircle className={styles.circleButton} color="white" />
+
+          {likeButton(styles.likeButton)}
+
           <IoIosArrowDropdownCircle
             className={styles.circleButtonSmall}
             color="white"
-            size={40}
           />
         </div>
 
         <div className={styles.metaRow}>
           <span className={styles.tag}>{movie.matureRating || "U/A 13+"}</span>
-          <span className={styles.tag}>{movie.category || "Movie"}</span>
+
+          <span className={styles.tag}>
+            {mediaTypeOf(movie) === "tv" ? "TV Show" : "Movie"}
+          </span>
+
           <span className={styles.tag}>{movie.quality || "HD"}</span>
         </div>
+
+        {movie.reason && <p className={styles.reason}>{movie.reason}</p>}
 
         <div className={styles.genres}>
           {genres.map((genre, index) => (
             <span key={`${genre}-${index}`}>
               <span>{genre}</span>
+
               {index < genres.length - 1 && (
                 <span className={styles.dot}>•</span>
               )}

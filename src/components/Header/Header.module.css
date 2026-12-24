@@ -271,3 +271,26 @@
     gap: 12px;
   }
 }
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.askButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #e50914;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.askButton:hover {
+  background: #f6121d;
+}

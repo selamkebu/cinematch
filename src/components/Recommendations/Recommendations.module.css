@@ -1,0 +1,4 @@
+.note {
+  color: #bbb;
+  padding: 16px clamp(16px, 4vw, 50px) 0;
+}

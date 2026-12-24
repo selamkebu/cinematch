@@ -3,6 +3,8 @@ import styles from "./DisplayRow.module.css";
 import SlideShow from "../SlideShow/SlideShow";
 import { MovieInstance } from "../../Utility/MovieInstance";
 import requests from "../../Utility/RequestUrls";
+import Recommendations from "../Recommendations/Recommendations";
+import SearchResults from "../SearchResults/SearchResults";
 
 const DisplayRow = () => {
   const [movies, setMovies] = useState({
@@ -58,6 +60,8 @@ const DisplayRow = () => {
   console.log(movies);
   return (
     <div className={styles.mainWrapper}>
+      <SearchResults />
+      <Recommendations />
       <SlideShow title="Netflix Trending" movies={movies.trending} />
       <SlideShow title="Netflix Originals" movies={movies.netflixOriginals} />
       <SlideShow title="Top Rated" movies={movies.topRated} />

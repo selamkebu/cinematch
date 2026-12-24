@@ -1,0 +1,17 @@
+.results {
+  scroll-margin-top: 90px;
+  padding-top: 16px;
+}
+.clear {
+  margin-left: clamp(16px, 4vw, 50px);
+  padding: 6px 14px;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+.note {
+  color: #bbb;
+  padding: 0 clamp(16px, 4vw, 50px);
+}

@@ -1,12 +1,16 @@
 import logo from "../../assets/image/logo.png";
-import { Link } from "react-router";
-import { Search, Bell, User, ChevronDown } from "lucide-react";
+
+import { Link, useNavigate } from "react-router";
+
+import { Search, Bell, User, ChevronDown, Sparkles } from "lucide-react";
 import styles from "./Header.module.css";
 import { useEffect, useState } from "react";
+import { useApp } from "../../context/AppContext";
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { user, logout } = useApp();
 
   const navs = [
     "Home",
@@ -16,6 +20,13 @@ const Header = () => {
     "My List",
     "Browse by Language",
   ];
+  const navigate = useNavigate();
+
+  const askAI = (e) => {
+    e.preventDefault();
+    const query = new FormData(e.currentTarget).get("q").trim();
+    if (query) navigate(`/?q=${encodeURIComponent(query)}`);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,13 +74,21 @@ const Header = () => {
             </button>
 
             {isSearchOpen && (
-              <input
-                type="text"
-                placeholder="movie title"
-                className={styles.searchInput}
-                // ADDED: focuses the input as soon as it opens
-                autoFocus
-              />
+              <form className={styles.searchForm} onSubmit={askAI}>
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="Ask AI: funny 90s movie"
+                  aria-label="Ask AI"
+                  maxLength={200}
+                  className={styles.searchInput}
+                  autoFocus
+                />
+                <button type="submit" className={styles.askButton}>
+                  <Sparkles size={16} />
+                  Ask AI
+                </button>
+              </form>
             )}
           </div>
 
@@ -97,6 +116,7 @@ const Header = () => {
             </button>
             {isProfileOpen && (
               <div className={styles.profileMenu}>
+                <span className={styles.profileMenuItem}>{user?.name}</span>
                 <Link to="#" className={styles.profileMenuItem}>
                   Account
                 </Link>
@@ -104,7 +124,9 @@ const Header = () => {
                   help center
                 </Link>
                 <hr className={styles.profileMenuDivider} />
-                <button className={styles.profileMenuItem}>Sign out</button>
+                <button className={styles.profileMenuItem} onClick={logout}>
+                  Sign out
+                </button>
               </div>
             )}
           </div>
