@@ -2,10 +2,14 @@
   min-height: 100vh;
   padding: 24px 16px;
   box-sizing: border-box;
-  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)),
-    url("../assets/image/login.jpg") center / cover;
+  background: radial-gradient(circle at top, #312e81, #050505 70%);
 }
-.logo { width: 130px; }
+.logo {
+  margin: 0;
+  color: #a78bfa;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
 .card {
   display: flex;
   flex-direction: column;
@@ -32,7 +36,21 @@
   font-weight: 700;
   cursor: pointer;
 }
-.card button:disabled { opacity: 0.6; }
-.error { color: #ffa00a; margin: 0; }
-.switch { color: #999; }
-.switch a { color: #fff; }
+.card button:disabled {
+  opacity: 0.6;
+}
+.error {
+  color: #ffa00a;
+  margin: 0;
+}
+.switch {
+  color: #999;
+}
+.switch a {
+  color: #fff;
+}
+.demo {
+  margin: 0;
+  color: #ffa00a;
+  font-size: 13px;
+}

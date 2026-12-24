@@ -1,7 +1,4 @@
-import logo from "../../assets/image/logo.png";
-
 import { Link, useNavigate } from "react-router";
-
 import { Search, Bell, User, ChevronDown, Sparkles } from "lucide-react";
 import styles from "./Header.module.css";
 import { useEffect, useState } from "react";
@@ -10,7 +7,15 @@ const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
   const { user, logout } = useApp();
+  const navigate = useNavigate();
+
+  const askAI = (e) => {
+    e.preventDefault();
+    const query = new FormData(e.currentTarget).get("q").trim();
+    if (query) navigate(`/?q=${encodeURIComponent(query)}`);
+  };
 
   const navs = [
     "Home",
@@ -20,13 +25,6 @@ const Header = () => {
     "My List",
     "Browse by Language",
   ];
-  const navigate = useNavigate();
-
-  const askAI = (e) => {
-    e.preventDefault();
-    const query = new FormData(e.currentTarget).get("q").trim();
-    if (query) navigate(`/?q=${encodeURIComponent(query)}`);
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,7 +44,7 @@ const Header = () => {
       <div className={styles.container}>
         {/* logo */}
 
-        <img className={styles.logo} src={logo} alt="logo" />
+        <Link to="/" className={styles.wordmark}>CineMatch</Link>
 
         {/* navLinks */}
 
@@ -82,6 +80,7 @@ const Header = () => {
                   aria-label="Ask AI"
                   maxLength={200}
                   className={styles.searchInput}
+                  // ADDED: focuses the input as soon as it opens
                   autoFocus
                 />
                 <button type="submit" className={styles.askButton}>
@@ -124,9 +123,7 @@ const Header = () => {
                   help center
                 </Link>
                 <hr className={styles.profileMenuDivider} />
-                <button className={styles.profileMenuItem} onClick={logout}>
-                  Sign out
-                </button>
+                <button className={styles.profileMenuItem} onClick={logout}>Sign out</button>
               </div>
             )}
           </div>

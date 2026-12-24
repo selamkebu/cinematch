@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import NetflixBannerLogo from "../../assets/image/logo.png";
 import { Play, Info } from "lucide-react";
 import styles from "./Banner.module.css";
 import { MovieInstance } from "../../Utility/MovieInstance";
@@ -37,13 +36,6 @@ function Banner() {
             }}
         >
             <div className={styles.contents}>
-                {/* netflix image */}
-                <img
-                    className={styles.logoImg}
-                    src={NetflixBannerLogo}
-                    alt="Netflix logo"
-                />
-
                 {/* title */}
                 <h1 className={styles.title}>{bannerImage?.original_name}</h1>
 

@@ -62,8 +62,8 @@ const DisplayRow = () => {
     <div className={styles.mainWrapper}>
       <SearchResults />
       <Recommendations />
-      <SlideShow title="Netflix Trending" movies={movies.trending} />
-      <SlideShow title="Netflix Originals" movies={movies.netflixOriginals} />
+      <SlideShow title="Trending" movies={movies.trending} />
+      <SlideShow title="Popular Series" movies={movies.netflixOriginals} />
       <SlideShow title="Top Rated" movies={movies.topRated} />
       <SlideShow title="Action" movies={movies.action} />
       <SlideShow title="Comedy" movies={movies.comedy} />
