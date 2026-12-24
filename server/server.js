@@ -9,8 +9,18 @@ import searchRoutes from "./routes/search.js";
 if (!process.env.JWT_SECRET) throw new Error("Set JWT_SECRET in server/.env");
 
 const app = express();
+
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+app.set("json spaces", 2);
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 app.use(express.json({ limit: "20kb" }));
+app.set("etag", false);
+app.use("/api", (req, res, next) => {
+  res.set("Cache-Control", "no-store, private");
+  next();
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/likes", likeRoutes);
