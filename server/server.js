@@ -10,7 +10,7 @@ if (!process.env.JWT_SECRET) throw new Error("Set JWT_SECRET in server/.env");
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+app.use(cors({ origin: "http://cinematch.selamkebu.com" || "http://localhost:5173" }));
 app.set("json spaces", 2);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
