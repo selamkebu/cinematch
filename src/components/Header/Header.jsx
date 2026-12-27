@@ -1,5 +1,13 @@
 import { Link, useNavigate } from "react-router";
-import { Search, Bell, User, ChevronDown, Sparkles } from "lucide-react";
+import {
+  Search,
+  Bell,
+  User,
+  ChevronDown,
+  Sparkles,
+  Menu,
+  X,
+} from "lucide-react";
 import styles from "./Header.module.css";
 import { useEffect, useState } from "react";
 import { useApp } from "../../context/AppContext";
@@ -7,6 +15,7 @@ const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { user, logout } = useApp();
   const navigate = useNavigate();
@@ -42,15 +51,35 @@ const Header = () => {
   return (
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
       <div className={styles.container}>
+        {/* hamburger, small screens only */}
+        <button
+          type="button"
+          className={styles.menuButton}
+          onClick={() => {
+            setIsMenuOpen(!isMenuOpen);
+            setIsSearchOpen(false);
+          }}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
         {/* logo */}
 
-        <Link to="/" className={styles.wordmark}>CineMatch</Link>
+        <Link to="/" className={styles.wordmark}>
+          CineMatch
+        </Link>
 
         {/* navLinks */}
 
-        <nav className={styles.nav}>
+        <nav className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ""}`}>
           {navs.map((nav) => (
-            <Link key={nav} className={styles.navLink} to="#">
+            <Link
+              key={nav}
+              className={styles.navLink}
+              to="#"
+              onClick={() => setIsMenuOpen(false)}
+            >
               {nav}
             </Link>
           ))}
@@ -63,7 +92,10 @@ const Header = () => {
 
           <div className={styles.searchContainer}>
             <button
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
+              onClick={() => {
+                setIsSearchOpen(!isSearchOpen);
+                setIsMenuOpen(false);
+              }}
               className={styles.searchButton}
               // ADDED: aria-label because the button only has an icon
               aria-label="Search"
@@ -76,7 +108,7 @@ const Header = () => {
                 <input
                   type="text"
                   name="q"
-                  placeholder="Ask AI: funny 90s movie"
+                  placeholder="What do you want to watch?"
                   aria-label="Ask AI"
                   maxLength={200}
                   className={styles.searchInput}
@@ -85,7 +117,7 @@ const Header = () => {
                 />
                 <button type="submit" className={styles.askButton}>
                   <Sparkles size={16} />
-                  Ask AI
+                  Search
                 </button>
               </form>
             )}
@@ -123,7 +155,9 @@ const Header = () => {
                   help center
                 </Link>
                 <hr className={styles.profileMenuDivider} />
-                <button className={styles.profileMenuItem} onClick={logout}>Sign out</button>
+                <button className={styles.profileMenuItem} onClick={logout}>
+                  Sign out
+                </button>
               </div>
             )}
           </div>

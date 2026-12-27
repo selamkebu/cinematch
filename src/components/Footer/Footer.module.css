@@ -123,3 +123,20 @@
 .container a {
   color: inherit;
 }
+
+/* smaller footer text on phones */
+@media (max-width: 480px) {
+  .footer {
+    padding: 24px 16px 14px;
+  }
+
+  .container p {
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+
+  .copyright {
+    margin-top: 12px;
+  }
+}

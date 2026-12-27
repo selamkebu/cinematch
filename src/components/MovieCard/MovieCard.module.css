@@ -172,14 +172,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 42px;
   height: 42px;
-
   padding: 0;
-  border: 2px solid white;
-  border-radius: 50%;
-
+  border: none;
   background: transparent;
   color: white;
   cursor: pointer;
@@ -187,7 +183,7 @@
 }
 
 .likeButton:hover {
-  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.15);
 }
 
 /* Touch screen like button */
@@ -197,7 +193,7 @@
   right: 8px;
   bottom: 8px;
   z-index: 3;
-  background: rgba(0, 0, 0, 0.7);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
 }
 
 /* Mobile and touch devices */
@@ -208,5 +204,14 @@
 
   .touchLike {
     display: flex;
+    right: 6px;
+    bottom: 6px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .touchLike svg {
+    width: 13px;
+    height: 13px;
   }
 }

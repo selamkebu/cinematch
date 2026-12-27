@@ -76,7 +76,31 @@
 @media (hover: none) {
   .Row :global(.swiper-button-prev),
   .Row :global(.swiper-button-next) {
-    display: none;
+    opacity: 1;
+    pointer-events: auto;
+    width: 20px;
+    height: 35px;
+    margin-top: 0;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.65) !important;
+    z-index: 20;
+  }
+
+  .Row :global(.swiper-button-prev) {
+    left: 2px;
+  }
+
+  .Row :global(.swiper-button-next) {
+    right: 2px;
+  }
+
+  /* no arrow when there is nothing more in that direction */
+  .Row :global(.swiper-button-prev.swiper-button-disabled),
+  .Row :global(.swiper-button-next.swiper-button-disabled) {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .Row :global(.swiper) {
@@ -92,6 +116,14 @@
 
 .Row:hover {
   z-index: 100;
+}
+/* Small phones */
+@media screen and (max-width: 480px) {
+  .title {
+    font-size: 1rem;
+    margin-top: 18px;
+    margin-bottom: 4px;
+  }
 }
 
 

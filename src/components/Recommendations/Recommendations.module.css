@@ -2,3 +2,9 @@
   color: #bbb;
   padding: 16px clamp(16px, 4vw, 50px) 0;
 }
+
+@media (max-width: 480px) {
+  .note {
+    font-size: 0.8rem;
+  }
+}
