@@ -47,7 +47,7 @@ export default function AuthPage({ mode }) {
           required
         />
         <button disabled={busy}>{busy ? "Please wait..." : isSignup ? "Sign Up" : "Sign In"}</button>
-        <p className={styles.demo}>Demo project. Don't use a real password.</p>
+        
         <p className={styles.switch}>
           {isSignup ? "Already have an account? " : "New to CineMatch? "}
           <Link to={isSignup ? "/login" : "/signup"}>{isSignup ? "Sign in" : "Sign up now"}</Link>

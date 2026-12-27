@@ -1,56 +1,94 @@
+/* full screen: dark red fading into near-black */
 .page {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   padding: 24px 16px;
   box-sizing: border-box;
-  background: radial-gradient(circle at top, #312e81, #050505 70%);
+    background: radial-gradient(circle at center, #3d0407 0%, #220204 50%, #0a0001 100%);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
+
+/* brand name, top left */
 .logo {
   margin: 0;
-  color: #a78bfa;
+  color: #99050c;
   font-size: 1.8rem;
   font-weight: 800;
 }
+
+/* the form, centred directly on the red background */
 .card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 340px;
-  margin: 40px auto;
-  padding: 40px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.75);
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+  margin: auto; /* centres it both ways */
+  color: hsl(0, 0%, 100%);
 }
+
+.card h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
 .card input {
-  padding: 14px;
-  border: 1px solid #777;
-  border-radius: 4px;
-  background: #222;
-  color: #fff;
+  padding: 11px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: hsl(0, 0%, 100%);
+  font-family: inherit;
+  font-size: 1rem;
 }
+
+.card input::placeholder {
+  color: #b3b3b3;
+}
+
+/* red outline on the field being typed in */
+.card input:focus {
+  outline: 2px solid #e50914;
+  border-color: transparent;
+}
+
 .card button {
-  padding: 12px;
-  border: 0;
-  border-radius: 4px;
-  background: #e50914;
+  margin-top: 6px;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px; /* fully rounded ends */
+  background: #a0101a; /* a shade of the background red */
   color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
 }
+
+.card button:hover:not(:disabled) {
+  background: #b8141f;
+}
+
 .card button:disabled {
   opacity: 0.6;
+  cursor: wait;
 }
+
 .error {
-  color: #ffa00a;
   margin: 0;
+  color: #ff8a8a;
 }
+
 .switch {
-  color: #999;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
 }
+
 .switch a {
   color: #fff;
-}
-.demo {
-  margin: 0;
-  color: #ffa00a;
-  font-size: 13px;
+  font-weight: 700;
 }
